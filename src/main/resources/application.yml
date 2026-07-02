@@ -1,0 +1,72 @@
+server:
+  port: ${PORT:8091}
+
+spring:
+  application:
+    name: apigateway
+  cloud:
+    gateway:
+      server:
+        webflux:
+          routes:
+
+            - id: pilotos
+              uri: ${PILOTOS_URL:https://pilotos.onrender.com}
+              predicates:
+                - Path=/api/v1/pilotos/**
+
+            - id: incidencias
+              uri: ${INCIDENCIAS_URL:https://incidencias-rrtg.onrender.com}
+              predicates:
+                - Path=/api/v1/incidencias/**
+
+            - id: zonasrestringidas
+              uri: ${ZONASRESTRINGIDAS_URL:https://zonasrestringidas.onrender.com}
+              predicates:
+                - Path=/api/v1/ZonasRestringidas/**
+
+            - id: empresasproveedoras
+              uri: ${EMPRESASPROVEEDORAS_URL:https://empresasproveedoras.onrender.com}
+              predicates:
+                - Path=/api/v1/empresasProveedoras/**
+
+            - id: notificaciones
+              uri: ${NOTIFICACIONES_URL:https://notificaciones1.onrender.com}
+              predicates:
+                - Path=/api/v1/notificaciones/**
+
+            - id: planesdevuelos
+              uri: ${PLANESDEVUELOS_URL:https://planesdevuelos.onrender.com}
+              predicates:
+                - Path=/api/v1/planesDeVuelos/**
+
+            - id: bitacorasvuelos
+              uri: ${BITACORASVUELOS_URL:https://bitacorasvuelos.onrender.com}
+              predicates:
+                - Path=/api/v1/bitacoras/**
+
+            - id: monitoreos
+              uri: ${MONITOREOS_URL:https://monitoreos.onrender.com}
+              predicates:
+                - Path=/api/v1/monitoreos/**
+
+            - id: usuarios
+              uri: ${USUARIOS_URL:https://usuarios-p9bp.onrender.com}
+              predicates:
+                - Path=/api/v1/usuarios/**
+
+            - id: aeronaves
+              uri: ${AERONAVES_URL:https://aeronaves.onrender.com}
+              predicates:
+                - Path=/api/v1/aeronaves/**
+
+            - id: contratistas
+              uri: ${CONTRATISTAS_URL:https://contratistas.onrender.com}
+              predicates:
+                - Path=/api/v1/contratistas/**
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,gateway
